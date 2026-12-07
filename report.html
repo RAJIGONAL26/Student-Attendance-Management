@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">CLASS SUMMARY</p>
+        <h1>Attendance Report</h1>
+        <p class="muted">Attendance totals and percentage for each student.</p>
+    </div>
+</section>
+<section class="panel">
+    {% if report_rows %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>Roll number</th><th>Student</th><th>Present</th><th>Absent</th><th>Recorded days</th><th>Attendance %</th></tr></thead>
+        <tbody>
+        {% for row in report_rows %}
+        <tr>
+            <td>{{ row.roll_number }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.present_days or 0 }}</td>
+            <td>{{ row.absent_days or 0 }}</td>
+            <td>{{ row.total_days or 0 }}</td>
+            <td>
+                {% if row.total_days %}
+                    {{ "%.1f"|format((row.present_days or 0) * 100 / row.total_days) }}%
+                {% else %}—{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}
+    <p class="empty">Add students and mark attendance to generate a report.</p>
+    {% endif %}
+    <a class="back-link" href="{{ url_for('index') }}">← Back to dashboard</a>
+</section>
+{% endblock %}
